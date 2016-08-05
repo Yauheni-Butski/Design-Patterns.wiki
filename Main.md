@@ -96,6 +96,7 @@ Now is ready pre-alpha version. And we have **only one type of guns**, it is "BF
 Our main feature is that **for each team will be uniq weapon**. For example, for **Red Team** will be available BFG that shoots with bananas, have big ship cannon barrel, have laser scope and chainsaw as under barrel. For **Yellow Team** will be available BFG that shoots with plasma, have short thin metal barrel, have optical scope and flamethrower as under barrel.
 
 **Implementation:**
+
 Now we have only 2 teams, but in future we can add more teams. And for each team we should be available create uniq weapon. So, each team should work with own **weapon factory**,which will know how BFG should be created.
 In our example we have base class **Weapon.cs** that implements **IWeapon.cs** interface.
 **IWeapon.cs** determines 2 methods:
@@ -115,3 +116,19 @@ Base **abstract class Weapon.cs** consists of follow weapon's parts:
 This class have **abstract factory method** - Prepare(), because each type of Weapon, each successor, should implement own implementation. _(For example, some weapon can be created without silencer and under barrel)_
 
 Class **BigFuckingGunWeapon.cs** is successor of **Weapon.cs**. This class receive in constructor **IWeaponAccessoryFactory.cs**, because he should know, from which factory he should takes weapon accessories.
+After that he used factory for taking accessories in method **Prepare()**.
+
+Interface **IWeaponAccessoryFactory.cs** determines follow methods:
+* ISilencer CreateSilencer();
+* IScope CreateScope();
+* IButt CreateButt();
+* IBarrel CreateBarrel();
+* IUnderBarrel CreateUnderBarrel();
+* IStock CreateStock();
+* IBayonet CreateBayonet();
+* IAmmo CreateAmmo();
+
+Each concrete IWeaponAccessoryFactory's successor implement these methods, because only concrete factory know about which exactly accessory should be used.
+
+For example, now we have **TeamRedWeaponAccessoryFactory.cs** and **TeamYellowWeaponAccessoryFactory.cs**. TeamRedWeaponAccessoryFactory uses for BFG  BananaAmmo(), LaserScope(), ChainsawUnderBarrel() and etc. TeamYellowWeaponAccessoryFactory uses for BFG PlasmaAmmo(), OpticalScope(), FlamethrowerUnderBarrel() and etc.
+
