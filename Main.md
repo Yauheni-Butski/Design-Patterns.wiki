@@ -139,3 +139,18 @@ TeamYellowWeaponAccessoryFactory uses for BFG PlasmaAmmo(), OpticalScope(), Flam
 For each WeaponAccessory we have interface **IWeaponAccessory.cs** which determines method **string GetName()**.
 
 Each of accessory interfaces inherits from *IWeaponAccessory.cs*. (For example, _public interface IAmmo : IWeaponAccessory_).
+
+**On client side:**
+
+On client side for creating BFG for necessary team we should:
+1. Create needed factory
+
+`IWeaponAccessoryFactory teamRedFactory = new TeamRedWeaponAccessoryFactory();`
+
+2. Create needed type of weapon and push to him factory
+
+`Weapon teamRedWeapon = new BigFuckingGunWeapon("Team Red BFG Weapon", teamRedFactory);`
+
+3. Call print for creating weapon and printing information about him.
+
+`teamRedWeapon.Print();`
