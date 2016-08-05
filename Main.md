@@ -94,3 +94,24 @@ Ok, enough these examples for kids! Now we would like to create amazing game **"
 Now is ready pre-alpha version. And we have **only one type of guns**, it is "BFG" - Big Fucking Gun. BFG - it is the coolest type of guns in game. It is super-gun. _(In future we will add few type of guns, for example "Melee Weapon", "Long rage weapon", "Heavy weapon" and etc... Or maybe will not add...)_
 
 Our main feature is that **for each team will be uniq weapon**. For example, for **Red Team** will be available BFG that shoots with bananas, have big ship cannon barrel, have laser scope and chainsaw as under barrel. For **Yellow Team** will be available BFG that shoots with plasma, have short thin metal barrel, have optical scope and flamethrower as under barrel.
+
+**Implementation:**
+Now we have only 2 teams, but in future we can add more teams. And for each team we should be available create uniq weapon. So, each team should work with own **weapon factory**,which will know how BFG should be created.
+In our example we have base class **Weapon.cs** that implements **IWeapon.cs** interface.
+**IWeapon.cs** determines 2 methods:
+* Prepare() - get necessary weapon's accessories for creating weapon.
+* Print() - print information about weapon.
+
+Base **abstract class Weapon.cs** consists of follow weapon's parts:
+* Ammo
+* Barrel
+* Bayonet
+* Butt
+* Scope
+* Silencer
+* Stock
+* Under barrel
+
+This class have **abstract factory method** - Prepare(), because each type of Weapon, each successor, should implement own implementation. _(For example, some weapon can be created without silencer and under barrel)_
+
+Class **BigFuckingGunWeapon.cs** is successor of **Weapon.cs**. This class receive in constructor **IWeaponAccessoryFactory.cs**, because he should know, from which factory he should takes weapon accessories.
