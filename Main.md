@@ -144,14 +144,14 @@ Each of accessory interfaces inherits from *IWeaponAccessory.cs*. (For example, 
 
 On client side for creating BFG for necessary team we should:
 
-    1. Create needed factory
+1) Create needed factory
 
 `IWeaponAccessoryFactory teamRedFactory = new TeamRedWeaponAccessoryFactory();`
 
-     2. Create needed type of weapon and push to him factory
+2) Create needed type of weapon and push to him factory
 
 `Weapon teamRedWeapon = new BigFuckingGunWeapon("Team Red BFG Weapon", teamRedFactory);`
 
-     3. Call print for creating weapon and printing information about him.
+3) Call print for creating weapon and printing information about him.
 
 `teamRedWeapon.Print();`
