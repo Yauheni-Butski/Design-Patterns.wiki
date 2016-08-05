@@ -3,9 +3,9 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [1. Observer](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#1-observer)
 
-    1.1.Custom Observer
+    1.1. Custom Observer
 
-    1.2.Event observer
+    1.2. Event observer
 
 [2. Strategy](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#2-strategy)
 
