@@ -130,5 +130,12 @@ Interface **IWeaponAccessoryFactory.cs** determines follow methods:
 
 Each concrete IWeaponAccessoryFactory's successor implement these methods, because only concrete factory know about which exactly accessory should be used.
 
-For example, now we have **TeamRedWeaponAccessoryFactory.cs** and **TeamYellowWeaponAccessoryFactory.cs**. TeamRedWeaponAccessoryFactory uses for BFG  BananaAmmo(), LaserScope(), ChainsawUnderBarrel() and etc. TeamYellowWeaponAccessoryFactory uses for BFG PlasmaAmmo(), OpticalScope(), FlamethrowerUnderBarrel() and etc.
+For example, now we have **TeamRedWeaponAccessoryFactory.cs** and **TeamYellowWeaponAccessoryFactory.cs**.
 
+TeamRedWeaponAccessoryFactory uses for BFG  BananaAmmo(), LaserScope(), ChainsawUnderBarrel() and etc.
+
+TeamYellowWeaponAccessoryFactory uses for BFG PlasmaAmmo(), OpticalScope(), FlamethrowerUnderBarrel() and etc.
+
+For each WeaponAccessory we have interface **IWeaponAccessory.cs** which determines method **string GetName()**.
+
+Each of accessory interfaces inherits from *IWeaponAccessory.cs*. (For example, _public interface IAmmo : IWeaponAccessory_).
