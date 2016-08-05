@@ -1,17 +1,18 @@
 # Design Pattern
 C# .NET solution with examples of design patterns. Based on book "Head first Design Patterns"
 
-1. Observer
+1. [Observer](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main/_edit#1-observer)
 
   1.1. Custom Observer
-  
-  1.2. Event observer
-  
-2. Strategy
 
+  1.2. Event observer
+
+2. Strategy
 3. Decorator
 
-4. Factory Method 
+4. Factory Method
+
+5. Abstract Factory
 
 ---------------------------------------------
 # 1. Observer
