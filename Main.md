@@ -1,7 +1,7 @@
 # Design Pattern
 C# .NET solution with examples of design patterns. Based on book "Head first Design Patterns"
 
-1. [Observer](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main/_edit#1-observer)
+[1. Observer](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#1-observer)
 
   1.1. Custom Observer
 
