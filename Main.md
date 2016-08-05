@@ -13,7 +13,7 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [4. Factory Method](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#4-factory-method)
 
-5. Abstract Factory
+[5. Abstract Factory](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main/Main#5-abstract-factory)
 
 ---------------------------------------------
 # 1. Observer
@@ -88,3 +88,9 @@ For example, **MSOfficeViewManager.cs** know about all file extensions that supp
 
 Also, we can open, for example *’style.css’*, in Visual Studio and in Notepad++ by changing concreate view manager in runtime.
 
+# 5. Abstract Factory
+
+Ok, enough these examples for kids! Now we would like to create amazing game **"Super Smash Big-Boom Crash!!!"**. In our game will be teams of people that will fight against each other with different guns. Big-Boom amazing guns!
+Now is ready pre-alpha version. And we have **only one type of guns**, it is "BFG" - Big Fucking Gun. BFG - it is the coolest type of guns in game. It is super-gun. _(In future we will add few type of guns, for example "Melee Weapon", "Long rage weapon", "Heavy weapon" and etc... Or maybe will not add...)_
+
+Our main feature is that **for each team will be uniq weapon**. For example, for **Red Team** will be available BFG that shoots with bananas, have big ship cannon barrel, have laser scope and chainsaw as under barrel. For **Yellow Team** will be available BFG that shoots with plasma, have short thin metal barrel, have optical scope and flamethrower as under barrel.
