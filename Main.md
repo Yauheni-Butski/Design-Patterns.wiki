@@ -15,6 +15,8 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [5. Abstract Factory](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main/Main#5-abstract-factory)
 
+6. Singleton
+
 ---------------------------------------------
 # 1. Observer
 Implement example of source of news (NewsSubject). NewsSubject can publish news. Every news can have a users' comments.
@@ -155,3 +157,5 @@ On client side for creating BFG for necessary team we should:
 3) Call print for creating weapon and printing information about him.
 
 `teamRedWeapon.Print();`
+
+# 6. Singleton
