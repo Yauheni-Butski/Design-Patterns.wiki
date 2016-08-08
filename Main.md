@@ -15,7 +15,7 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [5. Abstract Factory](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main/Main#5-abstract-factory)
 
-6. Singleton
+[6. Singleton](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#6-singleton)
 
 ---------------------------------------------
 # 1. Observer
