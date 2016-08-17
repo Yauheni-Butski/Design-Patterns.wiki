@@ -3,9 +3,9 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [1. Observer](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#1-observer)
 
-    1.1. Custom Observer
+* 1.1. Custom Observer
 
-    1.2. Event observer
+* 1.2. Event observer
 
 [2. Strategy](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#2-strategy)
 
@@ -159,3 +159,73 @@ On client side for creating BFG for necessary team we should:
 `teamRedWeapon.Print();`
 
 # 6. Singleton
+
+Pattern "Singleton" not so difficult and not so big, but this pattern can have several variants of implementation. I have chosen one and will try to explain all features.
+
+So, in this example we want to create simple instance for getting new unique identifier for any request. Our instance should store last identifier, increment and return it for any request and save changed value. So, it means that our instance should be always unique. We want to prevent creating any new object of our instance. We want that at any time in system have been only one object of our instance.
+
+And who can help us with that? Yes, "Singleton" pattern can help us with it!
+ 
+ I called my class for instance as "IdentifierMaker". This class is **sealed**, because we don't want inherit from him:
+```cs
+using System;
+using System.Threading;
+
+namespace Singleton
+{
+    internal sealed class IdentifierMaker
+    {
+        private static readonly Lazy<IdentifierMaker> Instance = new Lazy<IdentifierMaker>(
+                                                                         () => new IdentifierMaker());
+
+        private int _lastIdentifier;
+
+        private IdentifierMaker()
+        {
+           _lastIdentifier = 0;
+        }
+
+        public static IdentifierMaker GetInstance()
+        {
+            return Instance.Value;
+        }
+
+        public int GetIdentifier()
+        {
+            return Interlocked.Increment(ref _lastIdentifier);
+        }
+    }
+}
+```
+
+
+The most important parts in this code:
+
+1. **private static** field for storing object of **IdentifierMaker** with Lazy<> wrapper.
+
+    Lazy<> class from .NET 4 help us to create lazy initialization of **IdentifierMaker**. It means, that our unique object will be created only during the first request and not before.
+
+    How we can do it without using Lazy<>? We can use nested class with a static constructor as instance storage. This make compiler don't add mark **BeforeFieldInit** and creation of instance will be during the first request.
+
+2. Initialization during declaration.
+
+    It help us don't write code for locking creating of instance, cause initialization of _static _field is thread safe.
+
+    How we can do thread safe creation of instance without initialization during declaration? So, in our **GetInstance()** method we can use **'Double checked locking'** pattern which avoids locking each time the method is invoked. It can looks something like this:
+```cs
+        public static IdentifierMaker GetInstance()
+        {
+		  if (Instance == null)
+          {
+            lock (syncLock)
+            {
+              if (Instance == null)
+              {
+                Instance = new IdentifierMaker();
+              }
+            }
+          }
+		  
+          return Instance;
+        }
+```
