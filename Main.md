@@ -229,7 +229,7 @@ The most important parts in this code:
           return Instance;
         }
     ```
-3. Thread safe getting new identifier.
+3. Thread safety during getting new identifier.
 
     So, our creation of instance without using _lock()_, because using lock is very expensive and if we can do thread safety without _lock()_ - it is good. But in our code we have one more place that should be thread safety. It is method **GetIdentifier()**. In this method we do 3 operation: incrementing **_lastIdentifier**, assignment to a variable for response, assignment updated value to **_lastIdentifier** variable.
     For making this method thread safety and don't use _lock()_ I use **Interlocked.Increment**:
