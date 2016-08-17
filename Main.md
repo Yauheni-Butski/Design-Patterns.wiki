@@ -205,13 +205,13 @@ The most important parts in this code:
 
     Lazy<> class from .NET 4 help us to create lazy initialization of **IdentifierMaker**. It means, that our unique object will be created only during the first request and not before.
 
-    How we can do it without using Lazy<>? We can use nested class with a static constructor as instance storage. This make compiler don't add mark **BeforeFieldInit** and creation of instance will be during the first request.
+    **How we can do it without using Lazy<>?** We can use nested class with a static constructor as instance storage. This make compiler don't add mark **BeforeFieldInit** and creation of instance will be during the first request.
 
 2. Initialization during declaration.
 
     It help us don't write code for locking creating of instance, cause initialization of _static _field is thread safe.
 
-    How we can do thread safe creation of instance without initialization during declaration? So, in our **GetInstance()** method we can use **'Double checked locking'** pattern which avoids locking each time the method is invoked. It can looks something like this:
+    **How we can do thread safe creation of instance without initialization during declaration?** So, in our **GetInstance()** method we can use **'Double checked locking'** pattern which avoids locking each time the method is invoked. It can looks something like this:
     ```cs
         public static IdentifierMaker GetInstance()
         {
@@ -274,6 +274,6 @@ namespace Singleton
     }
 }
 ```
-And from **Program.cs ** I launch 4 threads that calls DoWork() method. This method gets instance and gets an identifier in cycle. Also, I make current thread sleep for 3 seconds in each iteration. 
+And from **Program.cs** I launch 4 threads that calls DoWork() method. This method gets instance and gets an identifier in cycle. Also, I make current thread sleep for 3 seconds in each iteration. 
 
 So, as a result, we should see 40 numbers from 1 to 40.
