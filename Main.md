@@ -229,3 +229,6 @@ The most important parts in this code:
           return Instance;
         }
 ```
+3. Thread safe getting new identifier.
+
+    So, our creation of instance without using _lock()_, because using lock is very expensive and if we can do thread safety without _lock()_ - it is good. But in our 
