@@ -281,3 +281,6 @@ And from **Program.cs** I launch 4 threads that calls DoWork() method. This meth
 So, as a result, we should see 40 numbers from 1 to 40.
 
 # 7. Command
+
+In this example I have implemented a real game. Really, you can pull this project and play! Astonishing...but real!
+
