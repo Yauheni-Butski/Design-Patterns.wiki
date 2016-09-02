@@ -17,6 +17,8 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [6. Singleton](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#6-singleton)
 
+[7. Command]
+
 ---------------------------------------------
 # 1. Observer
 Implement example of source of news (NewsSubject). NewsSubject can publish news. Every news can have a users' comments.
@@ -277,3 +279,5 @@ namespace Singleton
 And from **Program.cs** I launch 4 threads that calls DoWork() method. This method gets instance and gets an identifier in cycle. Also, I make current thread sleep for 3 seconds in each iteration. 
 
 So, as a result, we should see 40 numbers from 1 to 40.
+
+# 7. Command
