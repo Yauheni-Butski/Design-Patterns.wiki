@@ -284,3 +284,7 @@ So, as a result, we should see 40 numbers from 1 to 40.
 
 In this example I have implemented a real game. Really, you can pull this project and play! Astonishing...but real!
 
+In this game you can play for Hero. Your hero can move on map, can shoot, can reload his weapon and can make super-hero-attack. Also, you can save your game in any moment and load it back. And of course you always can undo your previous action in game.
+
+So, some keys for playing on keyboard:
+![Game controller](http://images3.tcdn.com.br/img/img_prod/374123/1495_2_20140627221327.jpg) 
