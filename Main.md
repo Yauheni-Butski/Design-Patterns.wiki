@@ -17,7 +17,7 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [6. Singleton](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#6-singleton)
 
-[7. Command]
+[7. Command](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#7-command)
 
 ---------------------------------------------
 # 1. Observer
