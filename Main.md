@@ -372,4 +372,4 @@ namespace Command.Command
     }
 }
 ```
-All commands are parametrized. Movement's commands work with base class **Person.cs** and weapon's command with base class **Weapon.cs**.
+All commands are parametrized. Movement's commands work with base class **Person.cs** and weapon's command with base class **Weapon.cs**. So, commands can execute some methods of Person or Weapon.
