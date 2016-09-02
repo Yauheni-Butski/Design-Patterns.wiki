@@ -286,5 +286,90 @@ In this example I have implemented a real game. Really, you can pull this projec
 
 In this game you can play for Hero. Your hero can move on map, can shoot, can reload his weapon and can make super-hero-attack. Also, you can save your game in any moment and load it back. And of course you always can undo your previous action in game.
 
+![Game controller](http://images3.tcdn.com.br/img/img_prod/374123/1495_2_20140627221327.jpg)
+
 So, some keys for playing on keyboard:
-![Game controller](http://images3.tcdn.com.br/img/img_prod/374123/1495_2_20140627221327.jpg) 
+* **UpArrow** - Move Up
+* **LeftArrow**- Move Left
+* **RightArrow**- Move Right
+* **DownArrow** - Move Down
+* **Space** - Shoot
+* **S** - :boom: Super Attack
+* **U** - Undo previous action
+* **F5** - Save game
+* **F8** - Load saved game
+
+"Ok, Alfonso John Romero, but where is it Command pattern?" Let's see:
+
+**Implementation:**
+
+1) Basic Command support
+
+I have interface **ICommand** that looks like this:
+```cs
+namespace Command.Command.Base
+{
+    public interface ICommand
+    {
+        void Execute();
+        void Undo();
+    }
+}
+```
+And several command-classes which implement this interface. For example MoveUpCommand and WeaponShotCommand:
+
+```cs
+using Command.Command.Base;
+using Command.GameObjects.GamePerson.Base;
+
+namespace Command.Command
+{
+    public class MoveUpCommand : ICommand
+    {
+        private readonly Person _person;
+
+        public MoveUpCommand(Person person)
+        {
+            _person = person;
+        }
+
+        public void Execute()
+        {
+            _person.GoUp();
+        }
+
+        public void Undo()
+        {
+            _person.GoDown();
+        }
+    }
+}
+```
+```cs
+using Command.Command.Base;
+using Command.GameObjects.GameWeapon.Base;
+
+namespace Command.Command
+{
+    class WeaponShotCommand : ICommand
+    {
+        private readonly Weapon _weapon;
+
+        public WeaponShotCommand(Weapon weapon)
+        {
+            _weapon = weapon;
+        }
+
+        public void Execute()
+        {
+            _weapon.Shot();
+        }
+
+        public void Undo()
+        {
+            _weapon.AddCartridge();
+        }
+    }
+}
+```
+All commands are parametrized. Movement's commands work with base class **Person.cs** and weapon's command with base class **Weapon.cs**.
