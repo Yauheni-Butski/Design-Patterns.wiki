@@ -303,7 +303,7 @@ So, some keys for playing on keyboard:
 
 **Implementation:**
 
-**1) Support of Basic Command**
+**1) Support Basic Command**
 
 I have interface **ICommand** that looks like this:
 ```cs
@@ -374,7 +374,7 @@ namespace Command.Command
 ```
 All commands are parametrized. Movement's commands work with base class **Person.cs** and weapon's commands work with base class **Weapon.cs**. So, commands can execute some methods of Person or Weapon.
 
-**2) Support of Macro Command**
+**2) Support Macro Command**
 
 Macro command is a class that can represent a list of command that can be executed as single command. This is how it implemented:
 ```cs
@@ -406,5 +406,92 @@ Macro command is a class that can represent a list of command that can be execut
 ```
 For example in my game, 'Super Attack'('Cycle Attack' in game) was implemented as Macro Command, because it is a complex of command in needed order: " Move Up, Shot, Move Right, Shot, Move Down, Shot, Move Left,Shot". Hero goes around and does shot into every of 4 directions.
 
-**3) Support of Undo previous action**
+**3) Support Undo previous action**
 
+Interface **ICommand.cs** determines method **Undo()**. So, every command should know how his action can be canceled.
+In my game the main class 'XBoxController.cs' have a **stack** where I store order of all executed commands. So, in game we can cancel every already executed actions one by one. In code this functionality looks like this:
+```cs
+ public class XBoxController
+ {
+        ............
+
+        private readonly Stack<ICommand> _prevCommands;
+
+        ............
+        private void DoAction(ICommand button)
+        {
+            button.Execute();
+            _prevCommands.Push(button);
+        }
+
+        ............
+
+        private void UndoAction()
+        {
+            if (_prevCommands.Count != 0)
+            {
+                Console.Write("Undo:");
+                var prevCommand = _prevCommands.Pop();
+                prevCommand.Undo();
+            }
+        }
+
+        ...........
+ }
+```
+So, when we do any action we store him into **stack**. When we push a button for undo previous action we get the last command from stack and call his **Undo()** method.
+
+**4) Support registration and loading commands**
+
+To be honest, it is not full implementation of registration and loading commands after crashing. BUT in context of this game this implementation can be considered as a it. So, we have **Save** and **Load** functionality. In any moments we can save our game progress. In my example I save a game in memory, but this method could be overwritten for saving progress into file or data base.
+
+This is how I have implemented this functionality in game:
+```cs
+public class XBoxController
+{
+        ............
+
+        private readonly List<ICommand> _saveSlot;
+
+        ............
+
+        private void SaveGame()
+        {
+            _saveSlot.Clear();
+            var prevCommandsArray = _prevCommands.ToArray();
+
+            for (var i = prevCommandsArray.Length - 1; i >= 0; i--)
+            {
+                _saveSlot.Add(prevCommandsArray[i]);
+            }
+
+            Console.WriteLine("Your game was successfully saved!");
+        }
+
+        ............
+
+        private void LoadGame()
+        {
+            Console.Clear();
+
+            if (_saveSlot.Count == 0)
+            {
+                Console.WriteLine("You don't have saved game");
+                return;
+            }
+
+            _prevCommands.Clear();
+            foreach (var command in _saveSlot)
+            {
+                _prevCommands.Push(command);
+                command.Execute();
+            }
+
+            Console.WriteLine("Your game was successfully loaded!");
+        }
+
+        ................
+
+}
+```
+We have a field for saving all previous commands and when we push save button, we add all these commands into this slot. When we push load button, we check our save slot and if his not empty we execute and restore all of these commands in our stack.
