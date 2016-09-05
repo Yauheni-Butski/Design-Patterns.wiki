@@ -303,7 +303,7 @@ So, some keys for playing on keyboard:
 
 **Implementation:**
 
-1) Basic Command support
+**1) Support of Basic Command**
 
 I have interface **ICommand** that looks like this:
 ```cs
@@ -372,4 +372,39 @@ namespace Command.Command
     }
 }
 ```
-All commands are parametrized. Movement's commands work with base class **Person.cs** and weapon's command with base class **Weapon.cs**. So, commands can execute some methods of Person or Weapon.
+All commands are parametrized. Movement's commands work with base class **Person.cs** and weapon's commands work with base class **Weapon.cs**. So, commands can execute some methods of Person or Weapon.
+
+**2) Support of Macro Command**
+
+Macro command is a class that can represent a list of command that can be executed as single command. This is how it implemented:
+```cs
+    public class MacroCommand : ICommand
+    {
+        private readonly List<ICommand> _commands;
+
+        public MacroCommand(List<ICommand> commands)
+        {
+            _commands = commands;
+        }
+
+        public void Execute()
+        {
+            foreach (var command in _commands)
+            {
+                command.Execute();
+            }
+        }
+
+        public void Undo()
+        {
+            foreach (var command in _commands)
+            {
+                command.Undo();
+            }
+        }
+    }
+```
+For example in my game, 'Super Attack'('Cycle Attack' in game) was implemented as Macro Command, because it is a complex of command in needed order: " Move Up, Shot, Move Right, Shot, Move Down, Shot, Move Left,Shot". Hero goes around and does shot into every of 4 directions.
+
+**3) Support of Undo previous action**
+
