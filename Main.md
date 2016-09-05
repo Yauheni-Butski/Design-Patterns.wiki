@@ -495,3 +495,8 @@ public class XBoxController
 }
 ```
 We have a field for saving all previous commands and when we push save button, we add all these commands into this slot. When we push load button, we check our save slot and if his not empty we execute and restore all of these commands in our stack.
+
+**Benefits of using Command pattern in this example:**
+* Our XBoxController doesn't know about commands that were bound with buttons.
+* We can bind any actions for any buttons and change a control mode.
+* Our actions are encapsulated in commands. So in feature we can add more actions for game easily.
