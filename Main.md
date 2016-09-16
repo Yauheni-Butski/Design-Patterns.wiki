@@ -19,6 +19,8 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [7. Command](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#7-command)
 
+[8. Adapter](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#7-command)
+
 ---------------------------------------------
 # 1. Observer
 Implement example of source of news (NewsSubject). NewsSubject can publish news. Every news can have a users' comments.
@@ -500,3 +502,7 @@ We have a field for saving all previous commands and when we push save button, w
 * Our XBoxController doesn't know about commands that were bound with buttons.
 * We can bind any actions for any buttons and change a control mode.
 * Our actions are encapsulated in commands. So in feature we can add more actions for game easily.
+
+# 8. Adapter
+
+This
