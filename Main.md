@@ -19,7 +19,7 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [7. Command](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#7-command)
 
-[8. Adapter](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#7-command)
+[8. Adapter](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#8-adapter)
 
 ---------------------------------------------
 # 1. Observer
