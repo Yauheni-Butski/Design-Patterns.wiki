@@ -516,7 +516,7 @@ All was fine until now. Our managers decided to add in our application mutants. 
 No, our application code can work only with IPokemon interface. IPokemon interface and IMutant interface are different. They have different methods.
 
 But, we can use mutants in our application **without changes in our client's code**.
-**Adapter pattern can help convert interface into target interface with which our client's code can work.**
+**Adapter pattern can help convert interface into target interface with which our client's code can work. He implements interface, which are designed our classes and communicates with external classes for execution queries.**
 
 Let's look in code. Our **IPokemon.cs** interface:
 ```cs
@@ -533,5 +533,28 @@ And our **IMutant.cs** interface:
         void Hit();
         void Mutate();
         void RegenerateHealth();
+    }
+```
+
+And our **MutantAdapter.cs** class:
+```cs
+    public class MutantAdapter : IPokemon
+    {
+        private readonly IMutant _mutant;
+
+        public MutantAdapter(IMutant mutant)
+        {
+            _mutant = mutant;
+        }
+
+        public void Attack()
+        {
+            _mutant.Hit();
+        }
+
+        public void Evolve()
+        {
+            _mutant.Mutate();
+        }
     }
 ```
