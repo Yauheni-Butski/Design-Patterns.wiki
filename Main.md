@@ -505,4 +505,12 @@ We have a field for saving all previous commands and when we push save button, w
 
 # 8. Adapter
 
-This
+In this example we have implemented Adapter pattern based on our previous example from point [2. Strategy](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#2-strategy).
+
+![Adapter](https://s-media-cache-ak0.pinimg.com/564x/eb/d7/2e/ebd72e120931cb64812548e9efe616f6.jpg)
+
+So, in our example we have interface **IPokemon.cs** and 2 classes that implement him - **FirePokemon.cs** and **WaterPokemon.cs**. And in our application we work with these classes. Our pokemons can attack and can evolve into next type.
+
+All was fine until now. Our managers decided to add in our application mutants. "They look like a pokemons, isn't it? They can hit, so it is similar as pokemons' attack. They can mutate, so it is similar as pokemons' evolution, isn't it? So, we think that it should be easy to use them in our application as pokemons... Isn't it?"
+
+No, our application code can work only with IPokemon interface. IPokemon interface and IMutant interface are different. They have different methods.
