@@ -558,3 +558,5 @@ And our **MutantAdapter.cs** class:
         }
     }
 ```
+
+1) Adapter encapsulates ....
