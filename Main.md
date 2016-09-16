@@ -514,3 +514,24 @@ So, in our example we have interface **IPokemon.cs** and 2 classes that implemen
 All was fine until now. Our managers decided to add in our application mutants. "They look like a pokemons, isn't it? They can hit, so it is similar as pokemons' attack. They can mutate, so it is similar as pokemons' evolution, isn't it? So, we think that it should be easy to use them in our application as pokemons... Isn't it?"
 
 No, our application code can work only with IPokemon interface. IPokemon interface and IMutant interface are different. They have different methods.
+
+But, we can use mutants in our application **without changes in our client's code**.
+**Adapter pattern can help convert interface into target interface with which our client's code can work.**
+
+Let's look in code. Our **IPokemon.cs** interface:
+```cs
+    public interface IPokemon
+    {
+        void Attack();
+        void Evolve();
+    }
+```
+And our **IMutant.cs** interface:
+```cs
+    public interface IMutant
+    {
+        void Hit();
+        void Mutate();
+        void RegenerateHealth();
+    }
+```
