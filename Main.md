@@ -164,6 +164,8 @@ On client side for creating BFG for necessary team we should:
 
 # 6. Singleton
 
+![Singleton](http://content.screencast.com/users/Gambit_Minsk/folders/Jing/media/1356cb1e-c962-44e1-9e4f-f2f5e2411632/2016-09-19_1203.png)
+
 Pattern "Singleton" not so difficult and not so big, but this pattern can have several variants of implementation. I have chosen one and will try to explain all features.
 
 So, in this example we want to create simple instance for getting new unique identifier for any request. Our instance should store last identifier, increment and return it for any request and save changed value. So, it means that our instance should be always unique. We want to prevent creating any new object of our instance. We want that at any time in system have been only one object of our instance.
