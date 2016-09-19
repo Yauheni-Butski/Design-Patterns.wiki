@@ -560,6 +560,30 @@ And our **MutantAdapter.cs** class:
 ```
 
 The main steps for Adapter pattern:
+
 1) Adapter implements interface **IPokemon.cs**, because our client code knows and can work only with this interface.
+
 2) Adapter encapsulates object or objects that should be adapted into target interface. We do it in constructor.
+
 3) Adapter implements all members of IPokemon interface as retargeting calls to encapsulated object.
+
+So, how it looks on client code:
+```cs
+     //Mutant test
+     Console.WriteLine("Mutant test:");
+     IMutant cheburashka = new Cheburashka("Cheburashka", 100);
+     cheburashka.Hit();
+     cheburashka.Mutate();
+
+     //Adapt mutant into pokemon
+     IPokemon pokeRashka = new MutantAdapter(cheburashka);
+     Console.WriteLine("Test using mutant as pokemon:");
+     pokeRashka.Attack();
+     pokeRashka.Evolve();
+```
+We can create object that implements **IMutant** interface and after that, we can create adapter that will encapsulate this object and use it as **IPokemon** member.
+
+**Benefits of using Adapter pattern:**
+* Сlient is separated from the implementation of the external interface. And if the external interface be change, the adapter will encapsulate these changes. So, we don't need change client code every time when external interface changes. 
+* Since adapter uses composition, he can work with any descendant of encapsulated object.
+* Adapter connects client code with interface, instead of current implementation, so we can use few adapters. 
