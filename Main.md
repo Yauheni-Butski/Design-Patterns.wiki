@@ -21,6 +21,8 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [8. Adapter](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#8-adapter)
 
+[9. Facade](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#9-facade)
+
 ---------------------------------------------
 # 1. Observer
 Implement example of source of news (NewsSubject). NewsSubject can publish news. Every news can have a users' comments.
@@ -588,4 +590,6 @@ We can create object that implements **IMutant** interface and after that, we ca
 **Benefits of using Adapter pattern:**
 * Сlient is separated from the implementation of the external interface. And if the external interface be change, the adapter will encapsulate these changes. So, we don't need change client code every time when external interface changes. 
 * Since adapter uses composition, he can work with any descendant of encapsulated object.
-* Adapter connects client code with interface, instead of current implementation, so we can use few adapters. 
+* Adapter connects client code with interface, instead of current implementation, so we can use few adapters.
+
+# 9. Facade
