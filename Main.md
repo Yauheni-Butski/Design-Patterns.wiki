@@ -559,4 +559,7 @@ And our **MutantAdapter.cs** class:
     }
 ```
 
-1) Adapter encapsulates ....
+The main steps for Adapter pattern:
+1) Adapter implements interface **IPokemon.cs**, because our client code knows and can work only with this interface.
+2) Adapter encapsulates object or objects that should be adapted into target interface. We do it in constructor.
+3) Adapter implements all members of IPokemon interface as retargeting calls to encapsulated object.
