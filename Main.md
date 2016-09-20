@@ -593,3 +593,7 @@ We can create object that implements **IMutant** interface and after that, we ca
 * Adapter connects client code with interface, instead of current implementation, so we can use few adapters.
 
 # 9. Facade
+
+
+![Facade](http://imgc-cn.artprintimages.com/images/P-473-488-90/61/6151/AVAG100Z/posters/saul-steinberg-large-impressive-facades-stand-in-front-of-smaller-homes-new-yorker-cartoon.jpg)
+
