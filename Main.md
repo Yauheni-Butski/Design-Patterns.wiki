@@ -720,3 +720,9 @@ var commonCartridgeFacade = new CommonCartridgeFacade(learningItemService,
 commonCartridgeFacade.ExportLearningItemIntoCartridge(selectedLearningItemId,
                                                       "cartridgeFacade.ccd");
 ```
+Our client just should pass to Facade class identifier of learning item and file name for cartridge. So, for client code it is a pretty easier for using. Also, our client code separated from implementation of services, generators and data compressor, so it is don't need to change client code if some of these parts will be changed.
+
+**Benefits of using Facade pattern:**
+* Facade provides simply interface for using functions of large sub-system, leaving access to whole functionality of sub-system.
+* Facade allows to decouple client code from specific sub-system. If sub-system be changed, update client code will be not needed, because all changes will be in Facade class.
+* If sub-system gets too complex, we can introduce additional facades to form layers of subsystems.
