@@ -669,4 +669,43 @@ We should:
 * Get corresponding keywords.
 * Get corresponding standards.
 * Generate cartridge
-* Compress cartridge with data compressor. 
+* Compress cartridge with data compressor.
+
+And all of these should do our client code.
+
+With Facade pattern we can simplify these steps for client code and provide for him simply way for generating cartridge. For this we have created **CommonCartridgeFacade class**:
+```cs
+    public class CommonCartridgeFacade
+    {
+        private readonly LearningItemService _learningItemService;
+        private readonly KeywordService _keywordService;
+        private readonly StandardService _standardService;
+
+        private readonly CartridgeGenerator _cartridgeGenerator;
+        private readonly DataCompressor _dataCompressor;
+
+        public CommonCartridgeFacade(LearningItemService learningItemService,
+                                     KeywordService keywordService,
+                                     StandardService standardService,
+                                     CartridgeGenerator cartridgeGenerator,
+                                     DataCompressor dataCompressor)
+        {
+            _learningItemService = learningItemService;
+            _keywordService = keywordService;
+            _standardService = standardService;
+            _cartridgeGenerator = cartridgeGenerator;
+            _dataCompressor = dataCompressor;
+        }
+
+        public void ExportLearningItemIntoCartridge(int learningItemId, string cartridgeFileName)
+        {
+            var learningItem = _learningItemService.GetLearningItemById(learningItemId);
+            var keywords = _keywordService.GetKeywordsByLearningItemId(learningItemId);
+            var standards = _standardService.GetStandardsByLearningItemId(learningItemId);
+
+            var cartridgeDocument = _cartridgeGenerator.GenerateCartridge(learningItem, keywords, standards);
+
+            _dataCompressor.Archive(cartridgeDocument, cartridgeFileName);
+        }
+    }
+```
