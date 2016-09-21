@@ -614,4 +614,30 @@ In our example we have system for provides lessons and additional stuffs for lea
     }
 ```
 
-Each learning item in our system have keywords (for easy way to be found) and also each item covers some [USA learning standards](https://en.wikipedia.org/wiki/Standards-based_education_reform_in_the_United_States)
+Each learning item in our system have keywords (for easy way to be found) and also each item covers some [USA standards](https://en.wikipedia.org/wiki/Standards-based_education_reform_in_the_United_States). Also, we have a sub-system that helps to transfer our learning content as [Common Cartridge](https://www.imsglobal.org/cc/index.html). In simply words, Common Cartridge is a XML file format that allows to provide all needed information about learning item.
+
+For example, simple structure for common cartridge that we will use in this example looks something like this:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest identifier="1">
+  <metadata>
+    <general>
+      <identifier>1</identifier>
+      <title>Magic Numbers</title>
+      <description>Learn how to divide numbers with Pr. Zero</description>
+      <language>EN</language>
+      <versionNumber>1</versionNumber>
+    </general>
+  </metadata>
+  <keywords>
+    <keyword>dividing</keyword>
+    <keyword>calculation</keyword>
+    <keyword>arithmetic</keyword>
+  </keywords>
+  <standards>
+    <standard>1. Students will demonstrate concepts of number sense by using one-to-one correspondence, counting in sequence by ones from 1 to 20, counting backward from 10, recognizing numerals 0-9, and comparing sets of objects up to 10 by using vocabulary terms including more than, less than, most, or least.</standard>
+    <standard>2. Number and Operations: Students will recognize that a whole object can be divided into parts.</standard>
+    <standard>3. Dividing a whole object into equal parts.</standard>
+  </standards>
+</manifest>
+```
