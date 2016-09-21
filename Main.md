@@ -716,6 +716,7 @@ var commonCartridgeFacade = new CommonCartridgeFacade(learningItemService,
                                                       standardService,
                                                       cartridgeGenerator,
                                                       dataCompressor);
+
 commonCartridgeFacade.ExportLearningItemIntoCartridge(selectedLearningItemId,
                                                       "cartridgeFacade.ccd");
 ```
