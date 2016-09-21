@@ -598,3 +598,20 @@ We can create object that implements **IMutant** interface and after that, we ca
 ![Facade](http://imgc-cn.artprintimages.com/images/P-473-488-90/61/6151/AVAG100Z/posters/saul-steinberg-large-impressive-facades-stand-in-front-of-smaller-homes-new-yorker-cartoon.jpg)
 
 Purpose of Facade pattern is that he simplify difficult and large interface for more comfortable work. If we have large sub-system with a lot of parts, we can implement Facade class that will provide common, most comfortable interface. So, Facade pattern provides simply interface for using functions of large sub-system, leaving access to whole functionality of sub-system.
+
+In our example we have system for provides lessons and additional stuffs for learning. So in our system all of these items is **LearningItem** model.
+
+```cs
+    public class LearningItem
+    {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public string LanguageCode { get; set; }
+        public int VersionNumber { get; set; }
+
+        .....................
+    }
+```
+
+Each learning item in our system have keywords (for easy way to be found) and also each item covers some [USA learning standards](https://en.wikipedia.org/wiki/Standards-based_education_reform_in_the_United_States)
