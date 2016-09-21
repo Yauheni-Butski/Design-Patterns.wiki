@@ -711,6 +711,11 @@ With Facade pattern we can simplify these steps for client code and provide for 
 ```
 And how this class made client code easier:
 ```cs
-var commonCartridgeFacade = new CommonCartridgeFacade(learningItemService, keywordService, standardService, cartridgeGenerator, dataCompressor);
-commonCartridgeFacade.ExportLearningItemIntoCartridge(selectedLearningItemId, "cartridgeFacade.ccd");
+var commonCartridgeFacade = new CommonCartridgeFacade(learningItemService,
+                                                      keywordService,
+                                                      standardService,
+                                                      cartridgeGenerator,
+                                                      dataCompressor);
+commonCartridgeFacade.ExportLearningItemIntoCartridge(selectedLearningItemId,
+                                                      "cartridgeFacade.ccd");
 ```
