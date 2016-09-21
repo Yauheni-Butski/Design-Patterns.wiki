@@ -597,7 +597,7 @@ We can create object that implements **IMutant** interface and after that, we ca
 
 ![Facade](http://imgc-cn.artprintimages.com/images/P-473-488-90/61/6151/AVAG100Z/posters/saul-steinberg-large-impressive-facades-stand-in-front-of-smaller-homes-new-yorker-cartoon.jpg)
 
-Purpose of Facade pattern is that he simplify difficult and large interface for more comfortable work. If we have large sub-system with a lot of parts, we can implement Facade class that will provide common, most comfortable interface. So, Facade pattern provides simply interface for using functions of large sub-system, leaving access to whole functionality of sub-system.
+Purpose of Facade pattern is that **he simplify difficult and large interface for more comfortable work**. If we have large sub-system with a lot of parts, we can implement Facade class that will provide common, most comfortable interface. So, Facade pattern provides simply interface for using functions of large sub-system, leaving access to whole functionality of sub-system.
 
 In our example we have system for provides lessons and additional stuffs for learning. So in our system all of these items is **LearningItem** model.
 
@@ -641,3 +641,32 @@ For example, simple structure for common cartridge that we will use in this exam
   </standards>
 </manifest>
 ```
+In our example we want to get general information about learning item by identifier, after that we need to get his keywords, standards. Then, we need to send this information to common cartridge generator that will process this data and return corresponding XML document. And after that, we should compress this document with data compressor and pack it into file with necessary extension.
+
+So, we need to do several steps for exporting learning item into cartridge. In client code it is takes many lines:
+```cs
+    var learningItemService = new LearningItemService();
+    var keywordService = new KeywordService();
+    var standardService = new StandardService();
+    var cartridgeGenerator = new CartridgeGenerator();
+    var dataCompressor = new DataCompressor();
+
+    var selectedLearningItemId = 1;
+    var learningItem = learningItemService.GetLearningItemById(selectedLearningItemId);
+    var keywords = keywordService.GetKeywordsByLearningItemId(selectedLearningItemId);
+    var standards = standardService.GetStandardsByLearningItemId(selectedLearningItemId);
+
+    var cartridgeDocument = cartridgeGenerator.GenerateCartridge(learningItem, keywords, standards);
+            
+    //And finally, create needed file
+    dataCompressor.Archive(cartridgeDocument, "cartridge.ccd");
+```
+We should:
+* Create all needed services for getting learning item, keywords and standards.
+* Create necessary cartridge generator.
+* Create necessary data compressor.
+* Get general information of learning item.
+* Get corresponding keywords.
+* Get corresponding standards.
+* Generate cartridge
+* Compress cartridge with data compressor. 
