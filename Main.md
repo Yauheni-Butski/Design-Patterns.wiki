@@ -761,7 +761,7 @@ For example:
 ```
 This is type of weapon that called BFG and this weapon consist from all parts described above. So, for every needed team we create weapon's parts based on own factory.
 
-So, what is the similar thing with this and Template Method pattern - the main method for creation weapon can consist from methods CreateAmmo(),  CreateBarrel(), CreateBayonet() and etc. It is like algorithm, but without workflow.
+So, what is the similar thing with this and **Template Method pattern** - the main method for creation weapon can consist from methods CreateAmmo(),  CreateBarrel(), CreateBayonet() and etc. It is like algorithm, but without workflow.
 
 Also, if we want to create new type of weapon, that consists only of ammo, butt, stock and barrel - we should create new class that will create weapon only with these parts. So, we will write duplicate code.
 
