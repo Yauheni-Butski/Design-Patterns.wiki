@@ -24,6 +24,7 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 [9. Facade](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#9-facade)
 
 [10. Template Method](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#10-template-method-1)
+
 ---------------------------------------------
 # 1. Observer
 Implement example of source of news (NewsSubject). NewsSubject can publish news. Every news can have a users' comments.
