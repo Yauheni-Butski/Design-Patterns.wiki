@@ -96,6 +96,8 @@ For example, **MSOfficeViewManager.cs** know about all file extensions that supp
 
 Also, we can open, for example *’style.css’*, in Visual Studio and in Notepad++ by changing concreate view manager in runtime.
 
+So, the main benefit and description for this pattern is that **subclasses decide which concrete classes will be created**.
+
 # 5. Abstract Factory
 
 Ok, enough these examples for kids! Now we would like to create amazing game **"Super Smash Big-Boom Crash!!!"**. In our game will be teams of people that will fight against each other with different guns. Big-Boom amazing guns!
