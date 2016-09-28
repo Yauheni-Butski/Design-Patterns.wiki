@@ -23,6 +23,7 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [9. Facade](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#9-facade)
 
+[10. Template Method]()
 ---------------------------------------------
 # 1. Observer
 Implement example of source of news (NewsSubject). NewsSubject can publish news. Every news can have a users' comments.
@@ -728,3 +729,5 @@ Our client just should pass to Facade class identifier of learning item and file
 * Facade provides simply interface for using functions of large sub-system, leaving access to whole functionality of sub-system.
 * Facade allows to decouple client code from specific sub-system. If sub-system be changed, update client code will be not needed, because all changes will be in Facade class.
 * If sub-system gets too complex, we can introduce additional facades to form layers of subsystems.
+
+# 10. Template Method
