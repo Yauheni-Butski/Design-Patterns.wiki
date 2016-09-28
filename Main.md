@@ -766,3 +766,7 @@ So, what is the similar thing with this and **Template Method pattern** - the ma
 Also, if we want to create new type of weapon, that consists only of ammo, butt, stock and barrel - we should create new class that will create weapon only with these parts. So, we will write duplicate code.
 
 What we want to do is - re-implement this logic for creating weapons using **Template Method**. We want to determine algorithm for creating weapon, select constant steps and steps that depends on certain descendant. So, constant steps will be implemented in base class, specific steps will be implemented in descendant, and descendants will even decide which steps will be executed and which not.
+
+**Template Method**
+
+a
