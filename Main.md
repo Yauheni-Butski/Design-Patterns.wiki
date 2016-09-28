@@ -732,3 +732,37 @@ Our client just should pass to Facade class identifier of learning item and file
 * If sub-system gets too complex, we can introduce additional facades to form layers of subsystems.
 
 # 10. Template Method
+
+In this example we have implemented Template Method based on our previous example from [Abstract Factory](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main/Main#5-abstract-factory). In this example we wanted to create weapons for team. Every weapon consist from determined parts: ammo, barrel, bayonet, butt, scope, silencer, stock, under barrel. But for every team these parts can be different. So, every team have their own weapon factory which knows how each weapon's part should be created. And when we create some type of weapon for needed team we create parts based on team's factory.
+
+For example:
+```cs
+    public class BigFuckingGunWeapon : Base.Weapon
+    {
+        private readonly IWeaponAccessoryFactory _weaponFactory;
+
+        public BigFuckingGunWeapon(string name, IWeaponAccessoryFactory weaponFactory) : base(name)
+        {
+            _weaponFactory = weaponFactory;
+        }
+
+        public override void Prepare()
+        {
+            Ammo = _weaponFactory.CreateAmmo();
+            Barrel = _weaponFactory.CreateBarrel();
+            Bayonet = _weaponFactory.CreateBayonet();
+            Butt = _weaponFactory.CreateButt();
+            Scope = _weaponFactory.CreateScope();
+            Silencer = _weaponFactory.CreateSilencer();
+            Stock = _weaponFactory.CreateStock();
+            UnderBarrel = _weaponFactory.CreateUnderBarrel();
+        }
+    }
+```
+This is type of weapon that called BFG and this weapon consist from all parts described above. So, for every needed team we create weapon's parts based on own factory.
+
+So, what is the similar thing with this and Template Method pattern - the main method for creation weapon can consist from methods CreateAmmo(),  CreateBarrel(), CreateBayonet() and etc. It is like algorithm, but without workflow.
+
+Also, if we want to create new type of weapon, that consists only of ammo, butt, stock and barrel - we should create new class that will create weapon only with these parts. So, we will write duplicate code.
+
+What we want to do is - re-implement this logic for creating weapons using **Template Method**. We want to determine algorithm for creating weapon, select constant steps and steps that depends on certain descendant. So, constant steps will be implemented in base class, specific steps will be implemented in descendant, and descendants will even decide which steps will be executed and which not.
