@@ -828,3 +828,49 @@ In our example we have abstract class **WeaponBase.cs** that contains **template
 
         ... other part ....
 ```
+This class is **not a virtual** because we don't want our subclasses to be able to override this method and change order of steps. Only CreateWeapon() knows and controls the steps of algorithm.
+
+Some of the algorithm methods/steps base class represents itself (JoinBarrelToStock(), LoadAmmo(), JoinUnderBarrelToBarrel(), JoinScopeToStock()), but for some steps relies on descendants (CreateStock(), CreateBarrel(), CreateAmmo(), CreateUnderBarrel(), CreateScope()).
+
+Also, you can see methods HasUnderBarrel() and HasScope(). There are **hooks**. A hook is a method that is declared in the abstract class, but only given an empty or default implementation. This gives subclass the ability to "hook into" the algorithm at various points, if they wish; a subclcass is also free to ignore the hook.
+
+Lets see on the other part of the class:
+```cs
+ protected abstract void CreateStock();
+        protected abstract void CreateBarrel();
+        protected abstract void CreateAmmo();
+        protected abstract void CreateUnderBarrel();
+        protected abstract void CreateScope();
+
+        protected virtual bool HasUnderBarrel()
+        {
+            return true;
+        }
+
+        protected virtual bool HasScope()
+        {
+            return true;
+        }
+
+        private void JoinBarrelToStock()
+        {
+            Console.WriteLine("Join barrel to stock...");
+        }
+
+        private void LoadAmmo()
+        {
+            Console.WriteLine("Load ammo to weapon...");
+        }
+
+        private void JoinUnderBarrelToBarrel()
+        {
+            Console.WriteLine("Join underbarrel to barrel...");
+        }
+
+        private void JoinScopeToStock()
+        {
+            Console.WriteLine("Join scope to stock...");
+        }
+    }
+```
+So, as you can see our hooks represent a default behavior - create a scope and under barrel, but descendants have a chance to control this steps. 
