@@ -763,8 +763,31 @@ This is type of weapon that called BFG and this weapon consist from all parts de
 
 So, what is the similar thing with this and **Template Method pattern** - the main method for creation weapon can consist from methods CreateAmmo(),  CreateBarrel(), CreateBayonet() and etc. It is like algorithm, but without workflow.
 
-Also, if we want to create new type of weapon, that consists only of ammo, butt, stock and barrel - we should create new class that will create weapon only with these parts. So, we will write duplicate code.
+Also, if we want to create new type of weapon, that consists only of ammo, butt, stock and barrel - we should create new class that will create weapon only with these parts. So, we will write duplicate code. And also, client code that works with *Weapon.cs* and print full information about weapon should always check whether weapon have weapon's part or not. SO we can have many conditions in client code:
+```cs
+            if (Ammo != null)
+            {
+                string ammoMessage = string.Format("Ammo: {0}", Ammo.GetName());
+                Console.WriteLine(ammoMessage);
+            }
+            if (Barrel != null)
+            {
+                string ammoMessage = string.Format("Barrel: {0}", Barrel.GetName());
+                Console.WriteLine(ammoMessage);
+            }
+            if (Bayonet != null)
+            {
+                string ammoMessage = string.Format("Bayonet: {0}", Bayonet.GetName());
+                Console.WriteLine(ammoMessage);
+            }
+            if (Butt != null)
+            {
+                string ammoMessage = string.Format("Butt: {0}", Butt.GetName());
+                Console.WriteLine(ammoMessage);
+            }
 
+            .... and etc. ....
+``` 
 What we want to do is - re-implement this logic for creating weapons using **Template Method**. We want to determine algorithm for creating weapon, select constant steps and steps that depend on certain descendants. So, constant steps will be implemented in base class, specific steps will be implemented in descendants, and descendants will even decide which steps will be executed and which not.
 
 **Template Method**
