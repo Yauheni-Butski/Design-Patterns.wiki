@@ -792,4 +792,39 @@ What we want to do is - re-implement this logic for creating weapons using **Tem
 
 **Template Method**
 
-a
+The Template Method defines the steps of an algorithm and allows subclasses to provide the implementation for one or more steps.
+
+Template method serves as a template for an algorithm, in our case, an algorithm for creating weapon from different parts. In the template, each step of the algorithm is represented by a method. Some methods are handled  by this class and some are handled by the subclass. The methods that need to be supplied by a subclass are declared abstract.
+
+In our example we have abstract class **WeaponBase.cs** that contains **template method - CreateWeapon()**. Let's see on part of this class:
+```cs
+    public abstract class WeaponBase
+    {
+        public string Name { get; }
+
+        protected WeaponBase(string name)
+        {
+            Name = name;
+        }
+
+        public void CreateWeapon()
+        {
+            CreateStock();
+            CreateBarrel();
+            JoinBarrelToStock();
+            if (HasUnderBarrel())
+            {
+                CreateUnderBarrel();
+                JoinUnderBarrelToBarrel();
+            }
+            if (HasScope())
+            {
+                CreateScope();
+                JoinScopeToStock();
+            }
+            CreateAmmo();
+            LoadAmmo();
+        }
+
+        ... other part ....
+```
