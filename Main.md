@@ -873,4 +873,72 @@ Lets see on the other part of the class:
         }
     }
 ```
-So, as you can see our hooks represent a default behavior - create a scope and under barrel, but descendants have a chance to control this steps. 
+So, as you can see our hooks represent a default behavior - create a scope and under barrel, but descendants have a chance to control this steps.
+
+And finally, code of concrete descendant:
+```cs
+    public class HeavyAlienGun : WeaponBase
+    {
+        public HeavyAlienGun(string name) : base(name)
+        {
+
+        }
+
+        protected override void CreateStock()
+        {
+            Console.WriteLine("Create Adamant Stock");
+        }
+
+        protected override void CreateBarrel()
+        {
+            Console.WriteLine("Create long diamond barrel");
+        }
+
+        protected override void CreateAmmo()
+        {
+            Console.WriteLine("Create Plasma Ammo");
+        }
+
+        protected override void CreateUnderBarrel()
+        {
+            Console.WriteLine("Create Laser Under Barrel");
+        }
+
+        protected override void CreateScope()
+        {
+            Console.WriteLine("Create Laser Scope");
+        }
+
+        protected override bool HasScope()
+        {
+            var message = string.Format("Add a scope to {0}? (Y/N)", Name);
+            var answer = AskUserYesOrNo(message);
+
+            return answer;
+        }
+
+        protected override bool HasUnderBarrel()
+        {
+            var message = string.Format("Add an under barrel to {0}? (Y/N)", Name);
+            var answer = AskUserYesOrNo(message);
+
+            return answer;
+        }
+
+        private bool AskUserYesOrNo(string questionMessage)
+        {
+            Console.WriteLine(questionMessage);
+            var answer = Console.ReadKey();
+            Console.WriteLine();
+
+            return answer.KeyChar == 'y';
+        }
+    }
+```
+
+**Benefits of using Template method:**
+* A class with template method has the algorithm and protect it. 
+* A class with template method maximizes reuse amoung the subclasses.
+* The algorithm lives in one place and code changes only need to be made there.
+* The Template Method version provides a framework that other classes can be plugged into. New descendants(new weapons in our example) only need to implement a couple of methods.
+* A class with template method concentrates knowledge about the algorithm and relies on subclasses to provide complete implementations.
