@@ -25,6 +25,8 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [10. Template Method](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#10-template-method)
 
+[11. Iterator](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#10-template-method)
+
 ---------------------------------------------
 # 1. Observer
 Implement example of source of news (NewsSubject). NewsSubject can publish news. Every news can have a users' comments.
@@ -942,3 +944,5 @@ And finally, code of concrete descendant:
 * The algorithm lives in one place and code changes only need to be made there.
 * The Template Method version provides a framework that other classes can be plugged into. New descendants(new weapons in our example) only need to implement a couple of methods.
 * A class with template method concentrates knowledge about the algorithm and relies on subclasses to provide complete implementations.
+
+# 11. Iterator
