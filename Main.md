@@ -25,7 +25,7 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [10. Template Method](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#10-template-method)
 
-[11. Iterator](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#10-template-method)
+[11. Iterator](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#11-iterator)
 
 ---------------------------------------------
 # 1. Observer
