@@ -1097,9 +1097,9 @@ This is a full code of our CityCatalog.cs:
 
 1. Our City Catalog doesn't implement IDistrictCatalog interface, because it is our client part.
 1. City catalog have collection that will store any district's catalog with own implementation for working with district's collection.
-    ```cs
+```cs
 private readonly IList<IDistrictCatalog> _districtCatalogs;
-    ```
+```
 1. For printing information from district our city catalog will getting an **iterator** from every district and will getting each next element from this iterator.
 ```cs
         public void PrintCityCatalog()
@@ -1128,3 +1128,8 @@ private readonly IList<IDistrictCatalog> _districtCatalogs;
             }
         }
 ```
+
+**Benefits of using Iterator:**
+* Uniform way of accessing the elements of all our aggregate objects allow to write polymorphic code that works with **any** of these aggregates.
+* Iterator pattern takes the responsibility of traversing elements and gives that responsibility to the iterator object, not the aggregate object. This not only keeps the aggregate interface and implementation simpler, it removes the responsibility for iteration from the aggregate and keeps the aggregate focused on the things it should be focused on (managing a collection of objects), not on iteration.
+* We need only one loop that polymorphically handles any collection of items as long as it implements IIterator.
