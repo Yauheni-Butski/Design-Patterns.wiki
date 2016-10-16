@@ -951,4 +951,4 @@ And finally, code of concrete descendant:
 
 In this example we want to create a common directory for a city. We know that every district have own directory. But all of these directories has own implementation. Our goals are create single system where we can use all of these districts' directories without changes in existing systems (because all districts will still use their own implementations).
 
-Let's be more specifically. In our example we have 2 catalogs from 2 districts: **CentralDistrictCatalog** and **SouthernDistrictCatalog**. Each of these catalog stores information about buildings in district. **But**, CentralDistrictCatalog uses **List **collection for storing information, SouthernDistrictCatalog uses **Dictionary ** collection.
+Let's be more specifically. In our example we have 2 catalogs from 2 districts: **CentralDistrictCatalog** and **SouthernDistrictCatalog**. Each of these catalog stores information about buildings in district. **But**, CentralDistrictCatalog uses **List** collection for storing information, SouthernDistrictCatalog uses **Dictionary** collection.
