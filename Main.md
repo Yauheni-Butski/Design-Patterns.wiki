@@ -1006,7 +1006,7 @@ So, iterator for each of these district's catalog will know how to get **next** 
     }
 ```
 
-SouthernDistrictIterator.cs:
+**SouthernDistrictIterator.cs:**
 ```cs
     public class SouthernDistrictIterator : IIterator
     {
@@ -1049,4 +1049,82 @@ SouthernDistrictIterator.cs:
             return building;
         }
     }
+```
+
+Now all ready for creating our city catalog. City catalog is our **client code** that will work with every districts' catalogs.
+
+This is a full code of our CityCatalog.cs:
+```cs
+    public class CityCatalog
+    {
+        private readonly IList<IDistrictCatalog> _districtCatalogs;
+        
+        public string CityName { get; }
+
+        public CityCatalog(string cityName, IList<IDistrictCatalog> districtCatalogs)
+        {
+            CityName = cityName;
+            _districtCatalogs = districtCatalogs;
+        }
+
+        public void PrintCityCatalog()
+        {
+            var cityMessage = string.Format("== {0} ==", CityName);
+            Console.WriteLine(cityMessage);
+
+            foreach (var district in _districtCatalogs)
+            {
+                var districtMessage = string.Format("***{0}", district.GetDistrictName());
+                Console.WriteLine(districtMessage);
+
+                var districtIterator = district.CreateIterator();
+                PrintCityCatalog(districtIterator);
+            }
+        }
+
+        private void PrintCityCatalog(IIterator iterator)
+        {
+            while (iterator.HasNext())
+            {
+                var building = (Building)iterator.Next();
+
+                var buildingMessage = string.Format("{0}, {1}, {2}", building.StreetName, building.BuildingNumber, building.BuildingType);
+                Console.WriteLine(buildingMessage);
+            }
+        }
+    }
+```
+
+1. Our City Catalog doesn't implement IDistrictCatalog interface, because it is our client part.
+1. City catalog have collection that will store any district's catalog with own implementation for working with district's collection.
+    ```cs
+private readonly IList<IDistrictCatalog> _districtCatalogs;
+    ```
+1. For printing information from district our city catalog will getting an **iterator** from every district and will getting each next element from this iterator.
+```cs
+        public void PrintCityCatalog()
+        {
+            var cityMessage = string.Format("== {0} ==", CityName);
+            Console.WriteLine(cityMessage);
+
+            foreach (var district in _districtCatalogs)
+            {
+                var districtMessage = string.Format("***{0}", district.GetDistrictName());
+                Console.WriteLine(districtMessage);
+
+                var districtIterator = district.CreateIterator();
+                PrintCityCatalog(districtIterator);
+            }
+        }
+
+        private void PrintCityCatalog(IIterator iterator)
+        {
+            while (iterator.HasNext())
+            {
+                var building = (Building)iterator.Next();
+
+                var buildingMessage = string.Format("{0}, {1}, {2}", building.StreetName, building.BuildingNumber, building.BuildingType);
+                Console.WriteLine(buildingMessage);
+            }
+        }
 ```
