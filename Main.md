@@ -27,7 +27,7 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [11. Iterator](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#11-iterator)
 
-12. Composite
+[12. Composite](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#12-composite)
 
 ---------------------------------------------
 # 1. Observer
