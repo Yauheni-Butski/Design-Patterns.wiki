@@ -953,4 +953,100 @@ In this example we want to create a common directory for a city. We know that ev
 
 Let's be more specifically. In our example we have 2 catalogs from 2 districts: **CentralDistrictCatalog** and **SouthernDistrictCatalog**. Each of these catalog stores information about buildings in district. **But**, CentralDistrictCatalog uses **List** collection for storing information, SouthernDistrictCatalog uses **Dictionary** collection. It is a little problem, because we need to create a single and uniform way for manipulation of catalog's elements without depending of collection implementation.
 
-For resolving this issue we will use **Iterator** pattern. The Iterator pattern allows traversal of elements of an aggregate without exposing the underlying implementation.
+For resolving this issue we will use **Iterator** pattern. The Iterator pattern allows traversal of elements of an aggregate without exposing the underlying implementation. 
+
+Our IIterator.cs interface:
+```cs
+    public interface IIterator
+    {
+        bool HasNext();
+        object Next();
+    }
+```
+This very simple interface allow us to work with any collections without worry about implementation.
+
+For supporting iterator out catalog should inherit common interface:
+```cs
+    public interface IDistrictCatalog
+    {
+        IIterator CreateIterator();
+        string GetDistrictName();
+    }
+```
+The main method in this interface - **IIterator CreateIterator()**. It means that our districts' catalogs should know how to create **special object** - iterator - which will know how to work with district's catalog collection.
+
+Central District uses **List** collection and store information like in simple array.
+
+Southern District uses **Dictionary** collection and store each street name as a **key** and building on this street as a **value**.
+
+So, iterator for each of these district's catalog will know how to get **next** element: first - how to get from List and the second how to get from Dictionary.
+
+**CentralDistrictIterator.cs:**
+```cs
+    public class CentralDistrictIterator : IIterator
+    {
+        private readonly List<Building> _centralDistrictBuildings;
+        private int _position;
+
+        public CentralDistrictIterator(List<Building> centralDistrictBuildings)
+        {
+            _centralDistrictBuildings = centralDistrictBuildings;
+        }
+        public bool HasNext()
+        {
+            return _position <= _centralDistrictBuildings.Count - 1;
+        }
+
+        public object Next()
+        {
+            var building = _centralDistrictBuildings[_position];
+            _position++;
+            return building;
+        }
+    }
+```
+
+SouthernDistrictIterator.cs:
+```cs
+    public class SouthernDistrictIterator : IIterator
+    {
+        private readonly Dictionary<string, IList<Building>> _southenDistrictBuildings;
+        private int _streetPosition;
+        private int _buildingPosition;
+
+        public SouthernDistrictIterator(Dictionary<string, IList<Building>> buildings)
+        {
+            _southenDistrictBuildings = buildings;
+        }
+
+        public bool HasNext()
+        {
+            if (_streetPosition <= _southenDistrictBuildings.Keys.Count - 1)
+            {
+                var streetName = _southenDistrictBuildings.Keys.ElementAt(_streetPosition);
+                return _buildingPosition <= _southenDistrictBuildings[streetName].Count - 1 ||
+                       _streetPosition != _southenDistrictBuildings.Keys.Count - 1;
+            }
+
+            return false;
+        }
+
+        public object Next()
+        {
+            var streetName = _southenDistrictBuildings.Keys.ElementAt(_streetPosition);
+            var building = _southenDistrictBuildings[streetName][_buildingPosition];
+
+            if (_buildingPosition != _southenDistrictBuildings[streetName].Count - 1)
+            {
+                _buildingPosition++;
+            }
+            else
+            {
+                _buildingPosition = 0;
+                _streetPosition++;
+            }
+
+            return building;
+        }
+    }
+```
