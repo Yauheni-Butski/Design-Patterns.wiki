@@ -27,6 +27,8 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [11. Iterator](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#11-iterator)
 
+12. Composite
+
 ---------------------------------------------
 # 1. Observer
 Implement example of source of news (NewsSubject). NewsSubject can publish news. Every news can have a users' comments.
@@ -1133,3 +1135,5 @@ private readonly IList<IDistrictCatalog> _districtCatalogs;
 * Uniform way of accessing the elements of all our aggregate objects allow to write polymorphic code that works with **any** of these aggregates.
 * Iterator pattern takes the responsibility of traversing elements and gives that responsibility to the iterator object, not the aggregate object. This not only keeps the aggregate interface and implementation simpler, it removes the responsibility for iteration from the aggregate and keeps the aggregate focused on the things it should be focused on (managing a collection of objects), not on iteration.
 * We need only one loop that polymorphically handles any collection of items as long as it implements IIterator.
+
+# 12. Composite
