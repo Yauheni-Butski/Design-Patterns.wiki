@@ -1137,6 +1137,7 @@ private readonly IList<IDistrictCatalog> _districtCatalogs;
 * We need only one loop that polymorphically handles any collection of items as long as it implements IIterator.
 
 # 12. Composite
+![Composite](http://www.lifesecrets.in.ua/images/site/family/relationships-girls-and-guys/240-02-all-men-the-same.jpg)
 
 In this example we will use some models from previous example. Last time we created a universal city catalog that contains information about districts and buildings. But catalog is not so modern thing, now all people use map. It is more simple way for finding what you need. 
 
