@@ -1291,3 +1291,26 @@ And that how will look our models that inherit **MapComponent** base class:
         }
     }
 ```
+Street have inner collection for storing districts and methods for adding new district in collection and finding by name. 
+
+In method **FindChildByName** city calls the same method of elements from own collections in case when necessary name was not find in district collection. It allow us to search by name district and streets.
+
+And this is how we can use this code on a client side:
+```cs
+            var cityRepository = new CityMapComponentRepository();
+            var city = cityRepository.GetCity();
+            city.Show();
+```
+```cs
+            var cityComponent = city.FindChildByName("Ghostbusters");
+            Console.WriteLine("Search result :");
+            if (cityComponent == null)
+            {
+                Console.WriteLine("Not found any elements");
+            }
+            else
+            {
+                cityComponent.Show();
+            }
+```
+We just need to get root element (city) and call Show() method for printing a whole hierarchy of city-districts-streets-buildings. And call FindChildByName(string name) for getting necessary node.
