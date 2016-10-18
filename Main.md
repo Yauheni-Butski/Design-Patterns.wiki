@@ -1206,3 +1206,88 @@ Some points about this base class:
 1. We have **abstract method Show()**, because only descendants should know how they should be rendered.
 
 1. Methods **AddComponent** and **FindChildByName** needed for models that represent composites. In our case there are _Street_, _District_, _City_. _Building_ doesn't implement these methods, so this class will use base implementation.
+
+And that how will look our models that inherit **MapComponent** base class:
+
+**Building**
+```cs
+    public enum BuildingType
+    {
+        Residential,
+        Educational,
+        Government,
+        Industrial,
+        Military,
+        Religious
+    }
+
+    public class Building : MapComponent
+    {
+        public int BuildingNumber { get; }
+        public BuildingType BuildingType { get; }
+        public override int Number => BuildingNumber;
+        public override string Type => BuildingType.ToString();
+
+        public Building(int buildingNumber, BuildingType buildingType)
+        {
+            BuildingNumber = buildingNumber;
+            BuildingType = buildingType;
+        }
+
+        public override void Show()
+        {
+            var buildingMessage = string.Format("Building number #{0}, Type - {1}", BuildingNumber, BuildingType);
+            Console.WriteLine(buildingMessage);
+        }
+    }
+```
+**Street**:
+```cs
+    public class City : MapComponent
+    {
+        private readonly List<IMapComponent> _cityComponents;
+
+        public override string Name { get; }
+
+        public City(string cityName)
+        {
+            Name = cityName;
+            _cityComponents = new List<IMapComponent>();
+        }
+
+        public override void Show()
+        {
+            var cityMessage = string.Format("$$$ City: {0}$$$", Name);
+            Console.WriteLine(cityMessage);
+            Console.WriteLine();
+
+            foreach (var cityComponent in _cityComponents)
+            {
+                cityComponent.Show();
+            }
+        }
+
+        public override void AddComponent(IMapComponent component)
+        {
+            _cityComponents.Add(component);
+        }
+
+        public override IMapComponent FindChildByName(string name)
+        {
+            var cityComponent = _cityComponents.FirstOrDefault(c => c.Name == name);
+
+            if (cityComponent == null)
+            {
+                foreach (var child in _cityComponents)
+                {
+                    cityComponent = child.FindChildByName(name);
+
+                    if (cityComponent != null)
+                        break;
+                }
+            }
+
+            return cityComponent;
+        }
+    }
+```
