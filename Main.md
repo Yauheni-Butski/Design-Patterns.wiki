@@ -1143,3 +1143,62 @@ In this example we will use some models from previous example. Last time we crea
 So, in this example we want to create a structure for our future map of a city. Our map will support the great invention of mankind in map applications - scaling map with 2 fingers! How it will work? We want to show on our map city object. After scaling - show districts on the map. After scaling again - show street and then - building on this street. Because it is tree structure.
 
 So, we want that our map will be able work with city, district, street and building object equally. But in our system these objects have different types. **So, how we can implement this tree structure and provide a way to work with different types equally? Maybe with Composite pattern? Maybe yes!**
+
+**Composite - allow us to compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects uniformly.**
+
+Let's start from our models: **Building.cs**, **Street.cs**, **District.cs**, **City.cs**. All of these models have their own properties. For example:
+
+Building:
+```cs
+public int BuildingNumber { get; }
+public BuildingType BuildingType { get; }
+```
+Street:
+```cs
+public string StreetName { get; }
+public StreetType StreetType { get; }
+```
+District:
+```cs
+public int DistrictCode { get; }
+public string DistrictName { get; }
+```
+For making these models tree structure and use all of these models uniformly we should create special interface:
+```cs
+    public interface IMapComponent
+    {
+        string Name { get; }
+        int Code { get; }
+        string Type { get; }
+        int Number { get; }
+        void Show();
+        IMapComponent FindChildByName(string name);
+        void AddComponent(IMapComponent component);
+    }
+```
+And let's create base class for our models that will provide base implementation for some properties and functions:
+```cs
+    public abstract class MapComponent : IMapComponent
+    {
+        public virtual string Name { get; }
+        public virtual int Code { get; }
+        public virtual string Type { get; }
+        public virtual int Number { get; }
+
+        public abstract void Show();
+        public virtual IMapComponent FindChildByName(string name)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public virtual void AddComponent(IMapComponent component)
+        {
+            throw new System.NotImplementedException();
+        }
+    }
+```
+Some points about this base class:
+1. This class is abstract, because we don't need to create objects of this class. Our models will inherit him and we will create objects of our models.
+1. We have properties Name, Code, Type, Number for represent some properties of our models. These properties are **virtual**, because not all of our models needs these properties. So, models can override only those properties, that they need. For example, **Building** needs only fields Number (for representing BuildingNumder) and Type (for representing BuildingType), **District** needs only fields Name (for representing DistrictName) and Code (for representing DistrictCode). If model doesn't needs some fields, it can doesn't override them and use base implementation.
+1. We have **abstract method Show()**, because only descendants should know how they should be rendered.
+1. Methods **AddComponent** and **FindChildByName** needed for models that represent composites. In our case there are Street, District, City. Building doesn't implement these methods, so this class will use base implementation.
