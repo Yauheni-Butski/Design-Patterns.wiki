@@ -1199,6 +1199,9 @@ And let's create base class for our models that will provide base implementation
 ```
 Some points about this base class:
 1. This class is abstract, because we don't need to create objects of this class. Our models will inherit him and we will create objects of our models.
+
 1. We have properties Name, Code, Type, Number for represent some properties of our models. These properties are **virtual**, because not all of our models needs these properties. So, models can override only those properties, that they need. For example, **Building** needs only fields Number (for representing BuildingNumder) and Type (for representing BuildingType), **District** needs only fields Name (for representing DistrictName) and Code (for representing DistrictCode). If model doesn't needs some fields, it can doesn't override them and use base implementation.
+
 1. We have **abstract method Show()**, because only descendants should know how they should be rendered.
-1. Methods **AddComponent** and **FindChildByName** needed for models that represent composites. In our case there are Street, District, City. Building doesn't implement these methods, so this class will use base implementation.
+
+1. Methods **AddComponent** and **FindChildByName** needed for models that represent composites. In our case there are _Street_, _District_, _City_. _Building_ doesn't implement these methods, so this class will use base implementation.
