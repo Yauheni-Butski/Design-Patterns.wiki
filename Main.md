@@ -1137,3 +1137,7 @@ private readonly IList<IDistrictCatalog> _districtCatalogs;
 * We need only one loop that polymorphically handles any collection of items as long as it implements IIterator.
 
 # 12. Composite
+
+In this example we will use some models from previous example. Last time we created a universal city catalog that contains information about districts and buildings. But catalog is not so modern thing, now all people use map. It is more simple way for finding what you need. 
+
+So, in this example we want to create a structure for our future map of a city. Our map will support the great invention of mankind in map applications - scaling map with 2 fingers! How it will work? We want to show on our map city object. After scaling - show districts on the map. After scaling again - show street and then - building on this street. Because it is tree structure. So, we want that our map will be able work with city, district, street and building object equally. But in our system these objects have different types. **So, how we can implement this tree structure and provide a way to work with different types equally? Maybe with Composite pattern? Maybe yes!**
