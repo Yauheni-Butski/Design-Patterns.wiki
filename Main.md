@@ -29,6 +29,8 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [12. Composite](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#12-composite)
 
+[13. State](https://github.com/Yauheni-Butski/Design-Patterns/wiki/Main#13-state)
+
 ---------------------------------------------
 # 1. Observer
 Implement example of source of news (NewsSubject). NewsSubject can publish news. Every news can have a users' comments.
