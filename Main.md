@@ -1347,4 +1347,4 @@ So, our weapon can do 3 things:
 * Cool
 
 In my super modern diagram maker I prepared **State diagram** for showing how weapon changes own state:
-![Diagram](https://pp.vk.me/c626421/v626421941/39dbe/hX3VqGE4Ycg.jpg)
+![Diagram](http://www.imageup.ru/img45/2582181/hx3vqge4ycg.jpg)
