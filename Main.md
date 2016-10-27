@@ -33,6 +33,9 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 ---------------------------------------------
 # 1. Observer
+
+![Observer](http://static.tvtropes.org/pmwiki/pub/images/Binoculars153131copy8small_5303.jpg)
+
 Implement example of source of news (NewsSubject). NewsSubject can publish news. Every news can have a users' comments.
 And some of widgets (INewsWidgetObserver members) would like to be notified in the moment when new news has been published. Every news widget shows received news differently.
 
