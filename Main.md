@@ -1348,3 +1348,216 @@ So, our weapon can do 3 things:
 
 In my super modern diagram maker I prepared **State diagram** for showing how weapon changes own state:
 ![Diagram](http://www.imageup.ru/img45/2582184/hx3vqge4ycg.jpg)
+
+**State pattern allow an object to alter its behavior when its internal state changes. The object will appear to change its class.**
+
+For our purposes we have created interface that contains all methods that our states should handle:
+```cs
+    public interface IWeaponState
+    {
+        void Shot();
+        void Reload();
+        void Cool();
+    }
+```
+And also we have implemented **base class** that will inherit this interface:
+```cs
+    public abstract class WeaponState : IWeaponState
+    {
+        protected Weapon Weapon { get; }
+
+        protected WeaponState(Weapon weapon)
+        {
+            Weapon = weapon;
+        }
+
+        public abstract void Shot();
+        public abstract void Reload();
+        public abstract void Cool();
+    }
+```
+
+For each our state we should create class that will provide implementations for our methods. Because, for example, if a weapon in "Loaded" state it can shoot and reload. If a weapon in "Overheated" state it can't shoot and can't be reloaded.
+
+But at first, let look at our main class:
+```cs
+    public class Weapon
+    {
+        public int MaxAmmo { get; }
+        public int ShotsLimit { get; }
+        public IWeaponState LoadedState { get; }
+        public IWeaponState UnloadedState { get; }
+        public IWeaponState OverheatedState { get; }
+
+        public int CurrentAmmo { get; set; }
+        public IWeaponState CurrentState { get; set; }
+        public int ShotsLeftBeforeOverheated { get; set; }
+
+        public Weapon(int maxAmmo, int shotsLimit)
+        {
+            MaxAmmo = CurrentAmmo = maxAmmo;
+            ShotsLimit = ShotsLeftBeforeOverheated = shotsLimit;
+
+            LoadedState = new LoadedState(this);
+            UnloadedState = new UnloadedState(this);
+            OverheatedState = new OverheatedState(this);
+
+            CurrentState = LoadedState;
+        }
+
+        public void Shot()
+        {
+            CurrentState.Shot();
+        }
+
+        public void Reload()
+        {
+            CurrentState.Reload();
+        }
+        
+    }
+```
+All methods delegate calls to current state object, because **only state object knows about right weapon behavior in current state.**
+
+And our states:
+**Unloaded:**
+```cs
+    public class UnloadedState : WeaponState
+    {
+        public UnloadedState(Weapon weapon) : base(weapon)
+        {
+        }
+        public override void Shot()
+        {
+            Console.WriteLine("You can't shot! You don't have ammo!");
+        }
+
+        public override void Reload()
+        {
+            Weapon.CurrentAmmo = Weapon.MaxAmmo;
+            Weapon.CurrentState = Weapon.LoadedState;
+
+            var message = $"Ammo have been restored! (Current ammo: {Weapon.CurrentAmmo})";
+            Console.WriteLine(message);
+        }
+
+        public override void Cool()
+        {
+            Console.WriteLine("Your weapon doesn't need cooling");
+        }
+    }
+```
+
+**Loaded:**
+```cs
+    public class LoadedState : WeaponState
+    {
+        public LoadedState(Weapon weapon) : base(weapon)
+        {
+
+        }
+
+        public override void Shot()
+        {
+            if (Weapon.CurrentAmmo > 0)
+            {
+                if (Weapon.ShotsLeftBeforeOverheated > 0 && Weapon.ShotsLeftBeforeOverheated <= Weapon.ShotsLimit)
+                {
+                    Weapon.CurrentAmmo--;
+                    Weapon.ShotsLeftBeforeOverheated--;
+
+                    var message = $"Boom! (Current ammo: {Weapon.CurrentAmmo})";
+                    Console.WriteLine(message);
+                }
+                else
+                {
+                    Weapon.CurrentState = Weapon.OverheatedState;
+                    Console.WriteLine("Weapon is overheated!");
+                    Weapon.CurrentState.Cool();
+                }
+            }
+            else
+            {
+                Weapon.CurrentState = Weapon.UnloadedState;
+                Console.WriteLine("Run out of ammo!");
+            }
+        }
+
+        public override void Reload()
+        {
+            if (Weapon.CurrentAmmo < Weapon.MaxAmmo)
+            {
+                Weapon.CurrentAmmo = Weapon.MaxAmmo;
+
+                var message = $"Ammo have been restored! (Current ammo: {Weapon.CurrentAmmo})";
+                Console.WriteLine(message);
+            }
+            else
+            {
+                Console.WriteLine("Your ammo is already full!");
+            }
+        }
+
+        public override void Cool()
+        {
+            Console.WriteLine("Your weapon doesn't need cooling");
+        }
+```
+
+**Overheated:**
+```cs
+    public class OverheatedState : WeaponState
+    {
+        private DateTime _dueTime;
+
+        public OverheatedState(Weapon weapon) : base(weapon)
+        {
+        }
+
+        public override void Shot()
+        {
+            var timeForWaiting = (_dueTime - DateTime.Now).TotalSeconds;
+            var message = $"You can't shot! Your weapon is overheated! Wait {timeForWaiting} more seconds!";
+
+            Console.WriteLine(message);
+        }
+
+        public override void Reload()
+        {
+            var timeForWaiting = (_dueTime - DateTime.Now).TotalSeconds;
+            var message = $"You can't shot! Your weapon is overheated and too hot! Wait {timeForWaiting} more seconds!";
+
+            Console.WriteLine(message);
+        }
+
+        public override void Cool()
+        {
+            Weapon.CurrentState = Weapon.OverheatedState;
+
+            //Change state only after 10 seconds were passed
+            SetTimer(10000);
+        }
+
+        private void SetTimer(double millisecondsInterval)
+        {
+            var timer = new Timer(millisecondsInterval);
+
+            timer.Elapsed += OnTimedEvent;
+            _dueTime = DateTime.Now.AddMilliseconds(millisecondsInterval);
+            timer.Start();
+        }
+
+        private void OnTimedEvent(Object source, ElapsedEventArgs e)
+        {
+            Weapon.CurrentState = Weapon.CurrentAmmo > 0
+                ? Weapon.LoadedState
+                : Weapon.UnloadedState;
+
+            Weapon.ShotsLeftBeforeOverheated = Weapon.ShotsLimit;
+
+            var timer = (Timer)source;
+            timer.Stop();
+            timer.Dispose();
+        }
+    }
+```
