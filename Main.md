@@ -1328,3 +1328,16 @@ We just need to get root element (city) and call Show() method for printing a wh
 
 ![State](http://www.imageup.ru/img45/2582158/usualstate.jpg)
 
+In this example we have created a very simple game - **"Shooting Range! Shoot into invisible ducks"**. You can shoot into invisible ducks by pressing buttons on your keyboard.
+
+Settings:
+Spacebar - Shot :boom:
+R - Reload
+
+But not all so easy. Our weapon have 3 states:
+* **Loaded** - we a ready for shooting, we have ammo.
+* **Unloaded** - we don't have ammo and can't shoot.
+* **Overheated** - our weapon too hot and we can't shoot or reload it. It is looks something like this:
+![Overheated](https://pp.vk.me/c635100/v635100062/a544/fdn-IA2m4q0.jpg)
+
+![Diagram](https://pp.vk.me/c626421/v626421941/39dbe/hX3VqGE4Ycg.jpg)
