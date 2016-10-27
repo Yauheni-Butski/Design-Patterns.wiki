@@ -1322,3 +1322,6 @@ We just need to get root element (city) and call Show() method for printing a wh
 * Using a composite structure we can apply the same operations over both composites and individual objects. It means that we can ignore the differences between compositions of objects and individual objects.
 
 # 13. State
+
+![State](http://www.imageup.ru/img45/2582158/usualstate.jpg)
+
