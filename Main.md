@@ -1564,3 +1564,9 @@ And our states:
 Lets look at the example with "Overheated" state as the most interesting. When a weapon in "Overheated" state we can't shoot and reload and should wait about 10 seconds while the weapon is cooling, so we just show a message that we can't do shot/reload and show **remaining time**.
 
 The most interesting method is **Cool()**. It starts a timer for 10 seconds. During this period of time we emulate cooling. When 10 seconds pass we should change current state on Loaded or Unloaded, based on availability of ammo.
+
+**Benefits of using State:**
+* Implement polymorphic behavior is clearly visible.
+* It’s very easy to add more states for additional behavior.
+* Making our code more robust, easily maintainable and flexible. 
+* Helps in avoiding if-else or switch-case conditional logic in this scenario.
