@@ -1,0 +1,7 @@
+In this example we have HTML elements which can be rendered into HTML mockup string. So, we have base class **HtmlElement.cs**. This class have 2 fields: **Name** and **IsPair** for storing information about name of element and information about is it element pair or not. And also this class has one abstract method **GetRenderString()**. This method should convert HTML elemnt object into html mockup string. Every HTML element can be rendered with own logic, so this method is abstract, so every descendants should emplement their own logic of this method.
+
+Also, **HtmlElements.cs** doesn't know anything about styles. So, we have different decorators, descendants of **StyleDecorator.cs** for adding styles to html elements. With this possibility we can create html element and  decorate him with one or more style decorators. 
+
+During getting render string of html element, each decorator will add by chain his style into render string. So, in our system we still work with **HtmlElement.cs** object but now we have styles in render string.
+
+P.S. Each decorator can have his own logic for adding style into render string, but now in my example all decorators have similar logic, so I moved this functionality into base class **StyleDecorator.cs**
