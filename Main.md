@@ -1379,7 +1379,7 @@ And also we have implemented **base class** that will inherit this interface:
 
 For each our state we should create class that will provide implementations for our methods. Because, for example, if a weapon in "Loaded" state it can shoot and reload. If a weapon in "Overheated" state it can't shoot and can't be reloaded.
 
-But at first, let look at our main class:
+But at first, lets look at our main class:
 ```cs
     public class Weapon
     {
@@ -1420,6 +1420,7 @@ But at first, let look at our main class:
 All methods delegate calls to current state object, because **only state object knows about right weapon behavior in current state.**
 
 And our states:
+
 **Unloaded:**
 ```cs
     public class UnloadedState : WeaponState
@@ -1532,8 +1533,6 @@ And our states:
 
         public override void Cool()
         {
-            Weapon.CurrentState = Weapon.OverheatedState;
-
             //Change state only after 10 seconds were passed
             SetTimer(10000);
         }
@@ -1561,3 +1560,7 @@ And our states:
         }
     }
 ```
+
+Lets look at the example with "Overheated" state as the most interesting. When a weapon in "Overheated" state we can't shoot and reload and should wait about 10 seconds while the weapon is cooling, so we just show a message that we can't do shot/reload and show **remaining time**.
+
+The most interesting method is **Cool()**. It starts a timer for 10 seconds. During this period of time we emulate cooling. When 10 seconds pass we should change current state on Loaded or Unloaded, based on availability of ammo.
