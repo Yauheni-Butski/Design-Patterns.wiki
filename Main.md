@@ -1337,7 +1337,14 @@ R - Reload
 But not all so easy. Our weapon have 3 states:
 * **Loaded** - we a ready for shooting, we have ammo.
 * **Unloaded** - we don't have ammo and can't shoot.
-* **Overheated** - our weapon too hot and we can't shoot or reload it. It is looks something like this:
+* **Overheated** - our weapon too hot and we can't shoot or reload it. So we need to wait about 10 second and let it cool. It is looks something like this:
+
 ![Overheated](https://pp.vk.me/c635100/v635100062/a544/fdn-IA2m4q0.jpg)
 
+So, our weapon can do 3 things:
+* Shoot
+* Reload
+* Cool
+
+In my super modern diagram maker I prepared **State diagram** for showing how weapon changes own state:
 ![Diagram](https://pp.vk.me/c626421/v626421941/39dbe/hX3VqGE4Ycg.jpg)
