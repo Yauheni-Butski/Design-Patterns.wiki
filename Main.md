@@ -1318,3 +1318,5 @@ We just need to get root element (city) and call Show() method for printing a wh
 **Benefits of using Composite:**
 * The Composite pattern allows us to build structures of objects in the form of trees that contain both compositions of objects and individual objects as nodes.
 * Using a composite structure we can apply the same operations over both composites and individual objects. It means that we can ignore the differences between compositions of objects and individual objects.
+
+# 13. State
