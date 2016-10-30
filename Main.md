@@ -31,6 +31,6 @@ C# .NET solution with examples of design patterns. Based on book "Head first Des
 
 [13. State](https://github.com/Yauheni-Butski/Design-Patterns/wiki/13.-State)
 
-[14. Proxy](https://github.com/Yauheni-Butski/Design-Patterns/wiki/14.-Proxy-(Cache))
+[14. Proxy](https://github.com/Yauheni-Butski/Design-Patterns/wiki/14.-Proxy-(Virtual,-Cache))
 
 ---------------------------------------------
