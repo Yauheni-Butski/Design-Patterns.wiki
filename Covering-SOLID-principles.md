@@ -29,3 +29,26 @@ So, State pattern not so exactly covers Open/Closed principle, but our code stil
 _"Derived class or sub class must enhance functionality, but not reduce them._
 
 _Subtypes must be substitutable for super type i.e. methods or functions which uses super class type must be able to work with object of sub class without any issue"_
+
+Lets overview this principle based on our examples from [Factory Method](https://github.com/Yauheni-Butski/Design-Patterns/wiki/4.-Factory-Method) patter and [Composite pattern](https://github.com/Yauheni-Butski/Design-Patterns/wiki/12.-Composite).
+
+In our **Factory Method** pattern example we have **ViewManager** that can create needed Viewer based on file type that should be opened. This is good example, because we have many classes for implementation different viewers, but our client code can easy work with all of them, because it can work with base **ViewManager.cs** class. So it is mean that all **ViewManager.cs**'s **descendants don't reduce base class, they enhance him**.
+
+And the other point that our code covers LSP is that in client code for method **Open(), we don't have if-else statements** for determining what is type of Viewer. We just simple call **.Open()** method without any worries about concrete type of Viewer. So we use IS-SUBSTITUTABLE-FOR relations instead of IS-A.
+
+Another our example is **Composite pattern**. And in that case some of you can say that this example doesn't covers LSP. And maybe you are right...
+
+In this example we have created common interface **IMapComponent** for both types of our hierarchy - for nodes and for leaves. Lets remember this interface:
+```cs
+    public interface IMapComponent
+    {
+        string Name { get; }
+        int Code { get; }
+        string Type { get; }
+        int Number { get; }
+        void Show();
+        IMapComponent FindChildByName(string name);
+        void AddComponent(IMapComponent component);
+    }
+```
+For Composite pattern - nodes and leaves should look like the same object for client code. It is a goal of Composite pattern. It means that even leaves (in our example it is **Building**) should implement methods **FindChildByName** and **AddComponent**. For these leaves (Buildings) these methods will throw **new System.NotImplementedException()**.
