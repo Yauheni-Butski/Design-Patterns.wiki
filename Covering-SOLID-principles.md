@@ -67,7 +67,7 @@ And in [Iterator pattern](https://github.com/Yauheni-Butski/Design-Patterns/wiki
 
 Some bad example is also [Composite pattern](https://github.com/Yauheni-Butski/Design-Patterns/wiki/12.-Composite) where some leaves (in our example it is Building class) should implement interface that they don't use.
 
-# D - Dependency Injection (or Inversion principle)
+# D - Dependency Inversion principle
 
 _"Is a technique for achieving loose coupling between objects and their collaborators, or dependencies. Rather than directly instantiating collaborators, or using static references, the objects a class needs in order to perform its actions are provided to the class in some fashion."_
 
