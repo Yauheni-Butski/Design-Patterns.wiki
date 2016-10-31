@@ -72,3 +72,11 @@ Some bad example is also [Composite pattern](https://github.com/Yauheni-Butski/D
 _"Is a technique for achieving loose coupling between objects and their collaborators, or dependencies. Rather than directly instantiating collaborators, or using static references, the objects a class needs in order to perform its actions are provided to the class in some fashion."_
 
 _"High level modules should not depend on low level modules; both should depend on abstractions. Instead of referencing specific implementations, classes, request abstractions (typically interfaces) which are provided to them when they are constructed"_
+
+The good example of this principle is our [Template Method pattern](https://github.com/Yauheni-Butski/Design-Patterns/wiki/10.-Template-method). In this example we have algorithm for creating weapon. Creating weapon consists from several steps. And some of these steps should be provided by descendants, because can have different types of weapons that should implement some steps very specifically.
+
+In our example we have base abstract class **WeaponBase**. And descendant - **HeavyAlienGun**. So, WeaponBase class is our hight-level component. It has control over the algorithm for the recipes, and calls on the subclasses only when they're needed for an implementation of a method.
+
+Our client code depends on the **WeaponBase** abstraction rather than a concrete, which reduces dependencies in the overall system.
+
+**HeavyAlienGun** is our low-level class. He never calls the abstract class directly without being "called" first.
