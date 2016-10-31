@@ -52,3 +52,5 @@ In this example we have created common interface **IMapComponent** for both type
     }
 ```
 For Composite pattern - nodes and leaves should look like the same object for client code. It is a goal of Composite pattern. It means that even leaves (in our example it is **Building**) should implement methods **FindChildByName** and **AddComponent**. For these leaves (Buildings) these methods will throw **new System.NotImplementedException()**.
+
+This example shows that LSP principle not supported here, but we choose this way consciously. This is a design decision; we could take the design in the other direction and separate out the responsibilities into interfaces. This would make our design safe, in the sense that any inappropriate calls on elements would be caught at compile time or runtime, but we'd lose transparency and our code would have to use conditionals and the **is instance of ** statements.
