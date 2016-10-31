@@ -16,4 +16,12 @@ So, each of these classes have only one responsibility and they have low couplin
 
 _"Classes, methods or functions should be Open for extension (new functionality) and Closed for modification. This principle prevents someone from changing already tried and tested code. Ideally if you are adding new functionality only than your code should be tested and that's the goal of Open Closed Design principle."_
 
-We again have many examples of this principle in our project, but lets focused on [Strategy](https://github.com/Yauheni-Butski/Design-Patterns/wiki/2.-Strategy) and [State](https://github.com/Yauheni-Butski/Design-Patterns/wiki/13.-State) patterns. (TODO. В Состоянии нам да, может потребоваться при добавлении нового состояния изменить другое состояние которое будет осуществлять смену, но всё равно, это не будет влиять на остальные состояния, так что всё это хорошо инкапсулировано)
+We again have many examples of this principle in our project, but lets focus on [Strategy](https://github.com/Yauheni-Butski/Design-Patterns/wiki/2.-Strategy) and [State](https://github.com/Yauheni-Butski/Design-Patterns/wiki/13.-State) patterns. 
+
+For example in our Strategy pattern example we have base class **Pokemon.cs**. This class have method for checking pokemon's combat suitability. And we have several classes with different rules for checking combat suitability. **Our design allow us to add any new class with new rule without changing existing rules or Pokemon.cs class.** So we can say that our code closed for modifications (because adding any new rules will be without any changes in existing code) and open for modification (because we have ability to add any new rule easy).
+
+State pattern very similar to Strategy pattern, but can have one **BUT**... In our example we have class **Weapon.cs** and several classes that represent States for this class. We can easy add any new State for our Weapon and determine how Weapon will work when it be in this state. But in case with State pattern **we probably should be forced to change some existing States**, for implementation changing states from one to another.
+
+So, State pattern not so exactly covers Open/Closed principle, but our code still have good design and encapsulation.
+
+# L - Liskov Substitution Principle (LSP)
