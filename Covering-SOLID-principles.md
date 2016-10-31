@@ -25,3 +25,7 @@ State pattern very similar to Strategy pattern, but can have one **BUT**... In o
 So, State pattern not so exactly covers Open/Closed principle, but our code still have good design and encapsulation.
 
 # L - Liskov Substitution Principle (LSP)
+
+_"Derived class or sub class must enhance functionality, but not reduce them._
+
+_Subtypes must be substitutable for super type i.e. methods or functions which uses super class type must be able to work with object of sub class without any issue"_
