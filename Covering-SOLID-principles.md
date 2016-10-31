@@ -54,3 +54,17 @@ In this example we have created common interface **IMapComponent** for both type
 For Composite pattern - nodes and leaves should look like the same object for client code. It is a goal of Composite pattern. It means that even leaves (in our example it is **Building**) should implement methods **FindChildByName** and **AddComponent**. For these leaves (Buildings) these methods will throw **new System.NotImplementedException()**.
 
 This example shows that LSP principle not supported here, but we choose this way consciously. This is a design decision; we could take the design in the other direction and separate out the responsibilities into interfaces. This would make our design safe, in the sense that any inappropriate calls on elements would be caught at compile time or runtime, but we'd lose transparency and our code would have to use conditionals and the **is instance of ** statements.
+
+# I - Interface Segregation principle (ISP)
+
+_"Interface Segregation Principle stats that, a client should not implement an interface, if it doesn't use that. This happens mostly when one interface contains more than one functionality, and client only need one functionality and not other."_
+
+Interface design is tricky job because once you release your interface you can not change it without breaking all implementation. Another benefit of this design principle is, interface has disadvantage to implement all method before any class can use it so having single functionality means less method to implement.
+
+In our project we have many good examples that cover this principle, because we strive to create small interfaces with single responsibility. For example our [Command pattern implementation](https://github.com/Yauheni-Butski/Design-Patterns/wiki/7.-Command) have interface with only 2 methods : **Execute()** and **Undo()**. 
+
+And in [Iterator pattern](https://github.com/Yauheni-Butski/Design-Patterns/wiki/11.-Iterator) we also have small interface with 2 methods : **HasNext()** and **Next()**. 
+
+Some bad example is also [Composite pattern](https://github.com/Yauheni-Butski/Design-Patterns/wiki/12.-Composite) where some leaves (in our example it is Building class) should implement interface that they don't use.
+
+# D - Dependency Injection or Inversion principle
